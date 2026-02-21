@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FPV Field Guide – Print</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #b0b0b0;
+    font-family: 'Barlow Condensed', sans-serif;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .print-hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #444;
+    text-align: center;
+    letter-spacing: 0.08em;
+    max-width: 740px;
+    line-height: 1.6;
+  }
+
+  /* ── A4 PAGE SHELL ── */
+  .page {
+    background: white;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 5mm 10mm;
+    box-shadow: 0 6px 40px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .page-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7pt;
+    color: #bbb;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2mm;
+  }
+
+  /* ── CARD ROW: 2 per row ── */
+  .card-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+  }
+
+  /* dashed cut guides between rows */
+  .card-row + .card-row { border-top: 0.4pt dashed #ccc; }
+
+  /* dashed cut guide between the 2 cards */
+  .card-row .card + .card { border-left: 0.4pt dashed #ccc; }
+
+  .section-divider {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 6pt;
+    color: #ccc;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.8mm 0;
+    border-top: 0.4pt solid #e8e8e8;
+    border-bottom: 0.4pt solid #e8e8e8;
+    margin: 0;
+  }
+
+  /* ── CARD BASE ── */
+  .card {
+    width: 85.6mm;
+    height: 48mm;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    color: #1a1a2e;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2.5pt;
+    background: linear-gradient(90deg, #0070f3, #e63757, #0070f3);
+  }
+
+  /* ── HEADER ── */
+  .card-header {
+    padding: 1.5mm 3mm 1mm;
+    border-bottom: 0.4pt solid #e8edf5;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    background: #f7f9fc;
+  }
+
+  .card-header .icon { font-size: 8pt; line-height: 1; }
+
+  .card-header h1 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.12em;
+    color: #0070f3;
+    text-transform: uppercase;
+  }
+
+  .card-header .side-label {
+    margin-left: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5pt;
+    color: #aab;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── BODY ── */
+  .card-body {
+    flex: 1;
+    padding: 1mm 3mm;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5mm;
+    overflow: hidden;
+  }
+
+  /* ── FOOTER ── */
+  .card-footer {
+    padding: 0.6mm 3mm;
+    border-top: 0.4pt solid #e8edf5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7f9fc;
+  }
+
+  .card-footer span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5pt;
+    color: #aab;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5pt;
+    color: #7788aa;
+    letter-spacing: 0.06em;
+    text-align: left;
+    padding: 0.3mm 1mm;
+    border-bottom: 0.4pt solid #e8edf5;
+    text-transform: uppercase;
+  }
+
+  tbody tr:nth-child(odd) { background: #f7f9fc; }
+
+  tbody td {
+    padding: 0.4mm 1mm;
+    font-size: 6pt;
+    color: #1a1a2e;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  tbody td:last-child { color: #e63757; font-weight: 600; }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5pt;
+    color: #0070f3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5mm;
+    padding-top: 0.5mm;
+    border-top: 0.4pt solid #e8edf5;
+  }
+
+  /* ── 2-COLUMN GRID ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3mm;
+    flex: 1;
+  }
+
+  .tcol-head {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5pt;
+    color: #047857;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 0.4mm;
+    margin-bottom: 0.4mm;
+    border-bottom: 0.4pt solid #e8edf5;
+  }
+
+  .trow {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5.5pt;
+    margin-bottom: 0.4mm;
+    line-height: 1.2;
+  }
+  .trow .tlabel { color: #7788aa; }
+  .trow .tval   { color: #d97706; font-weight: 600; }
+  .trow .twarn  { color: #e63757; font-weight: 600; }
+
+  /* ── PARALLEL GRID ── */
+  .par-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3mm 3mm;
+  }
+
+  .par-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5.5pt;
+  }
+  .par-row .plabel { color: #7788aa; }
+  .par-row .pval   { color: #d97706; font-weight: 600; }
+
+  /* ── RULES LIST ── */
+  .rule {
+    display: flex;
+    gap: 1mm;
+    align-items: flex-start;
+  }
+
+  .rule-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 5pt;
+    color: #e63757;
+    min-width: 5mm;
+    padding-top: 0.3mm;
+    flex-shrink: 0;
+  }
+
+  .rule-text {
+    font-size: 5.8pt;
+    line-height: 1.3;
+    color: #334466;
+  }
+
+  .rule-text strong { color: #0070f3; font-weight: 700; }
+  .rule-text .hi    { color: #d97706; }
+
+  /* ── COLOUR VARIANTS ── */
+
+  .dot { color: #0070f3; }
+
+  /* LiPo — amber */
+  .lipo .card::before { background: linear-gradient(90deg, #f59e0b, #e63757, #f59e0b); }
+  .lipo .card-header h1 { color: #b45309; }
+  .lipo-dot  { color: #f59e0b !important; }
+  .lipo-num  { color: #e63757; }
+  .lipo-str  { color: #b45309 !important; }
+
+  /* Telemetry — green */
+  .telem .card::before { background: linear-gradient(90deg, #059669, #0070f3, #059669); }
+  .telem .card-header h1 { color: #047857; }
+  .telem-dot { color: #059669 !important; }
+  .telem-num { color: #059669; }
+  .telem-str { color: #047857 !important; }
+
+  /* DJI — purple */
+  .dji .card::before { background: linear-gradient(90deg, #7c3aed, #0070f3, #7c3aed); }
+  .dji .card-header h1 { color: #6d28d9; }
+  .dji-dot { color: #7c3aed !important; }
+  .dji-num { color: #7c3aed; }
+  .dji-str { color: #6d28d9 !important; }
+
+  /* Formula — teal */
+  .formula .card::before { background: linear-gradient(90deg, #0e7490, #059669, #0e7490); }
+  .formula .card-header h1 { color: #0e7490; }
+  .formula-dot { color: #0e7490 !important; }
+
+  /* ── PRINT ── */
+  @media print {
+    @page { size: A4; margin: 0; }
+
+    body {
+      background: white;
+      padding: 0;
+      gap: 0;
+      margin: 0;
+    }
+
+    .print-hint { display: none; }
+
+    .page {
+      box-shadow: none;
+      margin: 0;
+      padding: 5mm 10mm;
+      width: 210mm;
+      min-height: 0;
+      height: 297mm;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .card-row {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .card {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<p class="print-hint">
+  🖨 Ctrl+P → Paper: A4 · Margins: None · Scale: 100% · ☑ Background graphics<br>
+  ✂ Dashed lines are cut guides · 2 cards per row × 5 rows = 10 cards per page
+</p>
+
+<div class="page">
+  <div class="page-title">FPV Field Guide · 10 Cards · Cut along dashed lines</div>
+
+  <!-- ══ ROW 1: LiHV ══ -->
+  <div class="card-row">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📡</span>
+        <h1>LiHV Field Guide</h1>
+        <span class="side-label">1A · SPECS</span>
+      </div>
+      <div class="card-body">
+        <table>
+          <thead><tr><th>Type</th><th>Cap.</th><th>1C Charge</th><th>Max V</th></tr></thead>
+          <tbody>
+            <tr><td>3S LiHV</td><td>550 mAh</td><td>0.55 A</td><td>12.75 V</td></tr>
+            <tr><td>3S LiHV</td><td>680 mAh</td><td>0.68 A</td><td>12.75 V</td></tr>
+          </tbody>
+        </table>
+        <div class="sec-label">⚡ Parallel Charging (N × Capacity)</div>
+        <div class="par-grid">
+          <div class="par-row"><span class="plabel">2× 550mAh</span><span class="pval">1.10 A</span></div>
+          <div class="par-row"><span class="plabel">2× 680mAh</span><span class="pval">1.36 A</span></div>
+          <div class="par-row"><span class="plabel">4× 550mAh</span><span class="pval">2.20 A</span></div>
+          <div class="par-row"><span class="plabel">550+680 mix</span><span class="pval">1.23 A</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>4.25 V/cell daily max <span class="dot">●</span> 4.35 V = kills pack</span>
+        <span>lihv 1/2</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🛡️</span>
+        <h1>LiHV Survival Rules</h1>
+        <span class="side-label">1B · RULES</span>
+      </div>
+      <div class="card-body">
+        <div class="rule"><span class="rule-num">01</span><span class="rule-text"><strong>Storage</strong> — Charge to <span class="hi">3.85 V/cell</span> if not flying within 24 h.</span></div>
+        <div class="rule"><span class="rule-num">02</span><span class="rule-text"><strong>Max Charge</strong> — Daily max <span class="hi">4.25 V/cell</span> (12.75 V 3S). Race day only: 4.35 V = ~30–40 cycles.</span></div>
+        <div class="rule"><span class="rule-num">03</span><span class="rule-text"><strong>LVC</strong> — Land at <span class="hi">3.5 V under load</span>. Resting never below <span class="hi">3.7 V</span>.</span></div>
+        <div class="rule"><span class="rule-num">04</span><span class="rule-text"><strong>Heat</strong> — Never charge hot. Cool <span class="hi">10 min</span> post-flight first.</span></div>
+        <div class="rule"><span class="rule-num">05</span><span class="rule-text"><strong>IR Check</strong> — Monthly. Any cell <span class="hi">&gt;20 mΩ</span> above others → retire pack.</span></div>
+      </div>
+      <div class="card-footer">
+        <span>LiHV daily max 4.25 V · race day 4.35 V/cell</span>
+        <span>lihv 2/2</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">── LiPo ──</div>
+
+  <!-- ══ ROW 2: LiPo ══ -->
+  <div class="card-row lipo">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🔋</span>
+        <h1>LiPo Field Guide</h1>
+        <span class="side-label">2A · SPECS</span>
+      </div>
+      <div class="card-body">
+        <table>
+          <thead><tr><th>Type</th><th>Cap.</th><th>1C Charge</th><th>Max V</th></tr></thead>
+          <tbody>
+            <tr><td>3S LiPo</td><td>550 mAh</td><td>0.55 A</td><td>12.60 V</td></tr>
+            <tr><td>3S LiPo</td><td>650 mAh</td><td>0.65 A</td><td>12.60 V</td></tr>
+            <tr><td>3S LiPo</td><td>1000 mAh</td><td>1.00 A</td><td>12.60 V</td></tr>
+          </tbody>
+        </table>
+        <div class="sec-label" style="color:#b45309;">⚡ Parallel Charging (N × Capacity)</div>
+        <div class="par-grid">
+          <div class="par-row"><span class="plabel">2× 550mAh</span><span class="pval">1.10 A</span></div>
+          <div class="par-row"><span class="plabel">2× 650mAh</span><span class="pval">1.30 A</span></div>
+          <div class="par-row"><span class="plabel">2× 1000mAh</span><span class="pval">2.00 A</span></div>
+          <div class="par-row"><span class="plabel">550+650 mix</span><span class="pval">1.20 A</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>4.20 V/cell max <span class="lipo-dot">●</span> 3S = 3 cells</span>
+        <span>lipo 1/2</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🛡️</span>
+        <h1>LiPo Survival Rules</h1>
+        <span class="side-label">2B · RULES</span>
+      </div>
+      <div class="card-body">
+        <div class="rule"><span class="rule-num lipo-num">01</span><span class="rule-text"><strong class="lipo-str">Storage</strong> — Charge to <span class="hi">3.80 V/cell</span> if not flying within 24 h.</span></div>
+        <div class="rule"><span class="rule-num lipo-num">02</span><span class="rule-text"><strong class="lipo-str">Max Charge</strong> — Never exceed <span class="hi">4.20 V/cell</span>. Overcharging = swelling + fire risk.</span></div>
+        <div class="rule"><span class="rule-num lipo-num">03</span><span class="rule-text"><strong class="lipo-str">LVC</strong> — Land at <span class="hi">3.5 V under load</span>. Resting never below <span class="hi">3.7 V</span>.</span></div>
+        <div class="rule"><span class="rule-num lipo-num">04</span><span class="rule-text"><strong class="lipo-str">Heat</strong> — Never charge hot. Cool <span class="hi">10 min</span> post-flight first.</span></div>
+        <div class="rule"><span class="rule-num lipo-num">05</span><span class="rule-text"><strong class="lipo-str">Puffing</strong> — Discard swollen packs immediately. Drop at recycling point.</span></div>
+      </div>
+      <div class="card-footer">
+        <span>LiPo = Lithium Polymer · 4.20 V/cell max</span>
+        <span>lipo 2/2</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">── ELRS 2.4 GHz · EdgeTX ──</div>
+
+  <!-- ══ ROW 3: ELRS + EdgeTX ══ -->
+  <div class="card-row telem">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📶</span>
+        <h1>ELRS 2.4 GHz Setup</h1>
+        <span class="side-label">3A · ELRS</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="tcol-head" style="color:#047857;">Lua Configurator</div>
+            <div class="trow"><span class="tlabel">Packet rate</span><span class="tval">250 Hz</span></div>
+            <div class="trow"><span class="tlabel">Telem ratio</span><span class="tval">1:64</span></div>
+            <div class="trow"><span class="tlabel">TX power</span><span class="tval">25–100 mW</span></div>
+            <div class="trow"><span class="tlabel">Switch mode</span><span class="tval">Wide</span></div>
+            <div class="trow"><span class="tlabel">Bind phrase</span><span class="tval">set once</span></div>
+          </div>
+          <div>
+            <div class="tcol-head" style="color:#047857;">Safe Thresholds</div>
+            <div class="trow"><span class="tlabel">LQ warn</span><span class="twarn">&lt; 70%</span></div>
+            <div class="trow"><span class="tlabel">LQ critical</span><span class="twarn">&lt; 50%</span></div>
+            <div class="trow"><span class="tlabel">RSSI warn</span><span class="twarn">&lt; −95 dBm</span></div>
+            <div class="trow"><span class="tlabel">RSSI crit.</span><span class="twarn">&lt; −105 dBm</span></div>
+            <div class="trow"><span class="tlabel">SNR floor</span><span class="twarn">&lt; 5 dB</span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="color:#047857;">📍 Lua: SYS → Tools → ExpressLRS</div>
+      </div>
+      <div class="card-footer">
+        <span>LQ = Link Quality <span class="telem-dot">●</span> higher = better</span>
+        <span>telem 1/2</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">⚙️</span>
+        <h1>EdgeTX Alarm Setup</h1>
+        <span class="side-label">3B · EDGETX</span>
+      </div>
+      <div class="card-body">
+        <div class="rule"><span class="rule-num telem-num">01</span><span class="rule-text"><strong class="telem-str">Add sensor</strong> — [MDL] → Telemetry (p.2) → "Discover New" with FC armed. Find <span class="hi">Cels</span> or <span class="hi">VFAS</span>.</span></div>
+        <div class="rule"><span class="rule-num telem-num">02</span><span class="rule-text"><strong class="telem-str">Volt alarm</strong> — Long-press Cels → Edit → Alarms: A1 &lt; <span class="hi">3.6 V</span> → "battery low", A2 &lt; <span class="hi">3.5 V</span> → "battery critical".</span></div>
+        <div class="rule"><span class="rule-num telem-num">03</span><span class="rule-text"><strong class="telem-str">LQ alarm</strong> — [MDL] → Special Functions → [+] → Switch: <span class="hi">TM(LQ)&lt;70</span> → Play Value: LQ, repeat 10 s.</span></div>
+        <div class="rule"><span class="rule-num telem-num">04</span><span class="rule-text"><strong class="telem-str">RSSI alarm</strong> — Spec. Func. → [+] → Switch: <span class="hi">TM(Rss1)&lt;−95</span> → Play Track: "rssi".</span></div>
+        <div class="rule"><span class="rule-num telem-num">05</span><span class="rule-text"><strong class="telem-str">Test</strong> — [SYS] → Sound → Play Track → "battery low" / "rssi" to verify files on SD.</span></div>
+      </div>
+      <div class="card-footer">
+        <span>[MDL]=Model key · long-press=1 s · TM=telemetry</span>
+        <span>telem 2/2</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">── DJI Goggles 3 · O4 Pro ──</div>
+
+  <!-- ══ ROW 4: DJI ══ -->
+  <div class="card-row dji">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🥽</span>
+        <h1>DJI Goggles 3 + O4 Pro</h1>
+        <span class="side-label">4A · FLYING</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="tcol-head" style="color:#6d28d9;">Video / Link (O4)</div>
+            <div class="trow"><span class="tlabel">Channel</span><span class="tval">Auto</span></div>
+            <div class="trow"><span class="tlabel">Video mode</span><span class="tval">Low Latency</span></div>
+            <div class="trow"><span class="tlabel">Bitrate</span><span class="tval">High / Auto</span></div>
+            <div class="trow"><span class="tlabel">O4 latency</span><span class="tval">~10 ms</span></div>
+            <div class="trow"><span class="tlabel">O4 range</span><span class="tval">up to 20 km</span></div>
+          </div>
+          <div>
+            <div class="tcol-head" style="color:#6d28d9;">Display</div>
+            <div class="trow"><span class="tlabel">Brightness</span><span class="tval">60–80%</span></div>
+            <div class="trow"><span class="tlabel">Color mode</span><span class="tval">Natural</span></div>
+            <div class="trow"><span class="tlabel">OSD layout</span><span class="tval">Minimal</span></div>
+            <div class="trow"><span class="tlabel">Head track.</span><span class="tval">Off (FPV)</span></div>
+            <div class="trow"><span class="tlabel">Fan mode</span><span class="tval">Auto</span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="color:#6d28d9;">⚡ Charge goggles before flight · ~80 min battery life</div>
+      </div>
+      <div class="card-footer">
+        <span>Low Latency mode = best for manual FPV flying</span>
+        <span>dji 1/2</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🎥</span>
+        <h1>O4 Pro · Recording Setup</h1>
+        <span class="side-label">4B · RECORD</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="tcol-head" style="color:#6d28d9;">🎬 VTX (drone)</div>
+            <div class="trow"><span class="tlabel">microSD</span><span class="tval">in O4 Pro vtx</span></div>
+            <div class="trow"><span class="tlabel">Card speed</span><span class="twarn">V60+ / UHS-II</span></div>
+            <div class="trow"><span class="tlabel">Resolution</span><span class="tval">4K/60 · 1080/120</span></div>
+            <div class="trow"><span class="tlabel">Start/stop</span><span class="tval">Rec btn goggles</span></div>
+            <div class="trow"><span class="tlabel">Confirm</span><span class="tval">red dot in OSD</span></div>
+            <div class="trow"><span class="tlabel">Capacity</span><span class="tval">128 GB+</span></div>
+          </div>
+          <div>
+            <div class="tcol-head" style="color:#6d28d9;">🥽 Goggles POV</div>
+            <div class="trow"><span class="tlabel">microSD</span><span class="tval">in goggles slot</span></div>
+            <div class="trow"><span class="tlabel">Card speed</span><span class="tval">V30 / U3+</span></div>
+            <div class="trow"><span class="tlabel">Resolution</span><span class="tval">1080p / 60fps</span></div>
+            <div class="trow"><span class="tlabel">Enable</span><span class="tval">Settings→Rec→Local</span></div>
+            <div class="trow"><span class="tlabel">Records</span><span class="tval">what you see</span></div>
+            <div class="trow"><span class="tlabel">Capacity</span><span class="tval">64 GB+</span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="color:#6d28d9;">⚠ Format both cards in goggles before first use</div>
+      </div>
+      <div class="card-footer">
+        <span>Both run simultaneously · VTX = main · goggles = POV</span>
+        <span>dji 2/2</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">── Universal Battery Formulas ──</div>
+
+  <!-- ══ ROW 5: FORMULAS ══ -->
+  <div class="card-row formula">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🧮</span>
+        <h1>LiPo / LiHV · Any S Formula</h1>
+        <span class="side-label">5A · FORMULAS</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="tcol-head" style="color:#0e7490;">LiPo (4.20 V/cell)</div>
+            <div class="trow"><span class="tlabel">Full charge</span><span class="tval">S × 4.20 V</span></div>
+            <div class="trow"><span class="tlabel">Storage</span><span class="tval">S × 3.80 V</span></div>
+            <div class="trow"><span class="tlabel">LVC warn</span><span class="twarn">S × 3.60 V</span></div>
+            <div class="trow"><span class="tlabel">LVC cutoff</span><span class="twarn">S × 3.50 V</span></div>
+            <div class="trow"><span class="tlabel">Min resting</span><span class="twarn">S × 3.70 V</span></div>
+            <div class="trow"><span class="tlabel">1C charge</span><span class="tval">mAh ÷ 1000 A</span></div>
+          </div>
+          <div>
+            <div class="tcol-head" style="color:#0e7490;">LiHV (hw max 4.35)</div>
+            <div class="trow"><span class="tlabel">Daily max</span><span class="tval">S × 4.25 V</span></div>
+            <div class="trow"><span class="tlabel">Race day</span><span class="tval">S × 4.35 V</span></div>
+            <div class="trow"><span class="tlabel">Storage</span><span class="tval">S × 3.85 V</span></div>
+            <div class="trow"><span class="tlabel">LVC warn</span><span class="twarn">S × 3.60 V</span></div>
+            <div class="trow"><span class="tlabel">LVC cutoff</span><span class="twarn">S × 3.50 V</span></div>
+            <div class="trow"><span class="tlabel">1C charge</span><span class="tval">mAh ÷ 1000 A</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>e.g. 4S LiPo full = 4 × 4.20 = 16.80 V</span>
+        <span>formula 1/2</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📊</span>
+        <h1>Voltage Quick Reference</h1>
+        <span class="side-label">5B · VOLTAGES</span>
+      </div>
+      <div class="card-body">
+        <table>
+          <thead>
+            <tr><th>Pack</th><th>Full LiPo</th><th>Storage</th><th>LVC warn</th><th>Cutoff</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1S</td><td>4.20 V</td><td>3.80 V</td><td>3.60 V</td><td>3.50 V</td></tr>
+            <tr><td>2S</td><td>8.40 V</td><td>7.60 V</td><td>7.20 V</td><td>7.00 V</td></tr>
+            <tr><td>3S</td><td>12.60 V</td><td>11.40 V</td><td>10.80 V</td><td>10.50 V</td></tr>
+            <tr><td>4S</td><td>16.80 V</td><td>15.20 V</td><td>14.40 V</td><td>14.00 V</td></tr>
+            <tr><td>5S</td><td>21.00 V</td><td>19.00 V</td><td>18.00 V</td><td>17.50 V</td></tr>
+            <tr><td>6S</td><td>25.20 V</td><td>22.80 V</td><td>21.60 V</td><td>21.00 V</td></tr>
+          </tbody>
+        </table>
+        <div class="sec-label" style="color:#0e7490; margin-top:1mm;">⚡ 1C = safe always · LiHV: add 0.05 V/cell to Full &amp; Storage</div>
+      </div>
+      <div class="card-footer">
+        <span>Never exceed pack's C-rating for charge current</span>
+        <span>formula 2/2</span>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /page 1 -->
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="page-title">Pavo20 Pro II · Betaflight · Field Ops · Cut along dashed lines</div>
+
+  <div class="section-divider">── Pavo20 Pro II · Betaflight ──</div>
+
+  <!-- ROW 6: Pre-flight + BF Settings -->
+  <div class="card-row">
+
+    <div class="card">
+      <div class="card-header" style="background:#fff8f8;">
+        <span class="icon">✅</span>
+        <h1 style="color:#dc2626;">Pre-Flight Checklist</h1>
+        <span class="side-label">6A · PAVO20</span>
+      </div>
+      <div class="card-body">
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">01</span><span class="rule-text"><strong style="color:#dc2626;">Battery</strong> — Charged to target V, warm not hot. Check XT30 pins straight &amp; secure.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">02</span><span class="rule-text"><strong style="color:#dc2626;">Props</strong> — All 4 seated flush, no cracks. CW: front-right &amp; rear-left. CCW: front-left &amp; rear-right.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">03</span><span class="rule-text"><strong style="color:#dc2626;">FC dampers</strong> — Check plastic nuts not loose on rubber dampers (known issue → swap for metal nuts).</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">04</span><span class="rule-text"><strong style="color:#dc2626;">Link check</strong> — O4 Pro linked to goggles, OSD showing, <span class="hi">LQ &gt; 90%</span> before arming.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">05</span><span class="rule-text"><strong style="color:#dc2626;">Arm test</strong> — Arm in open space, verify all 4 motors spin cleanly, no abnormal vibration.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">06</span><span class="rule-text"><strong style="color:#dc2626;">Record</strong> — Press Rec on goggles before throttle up. Confirm <span class="hi">red dot</span> visible in OSD.</span></div>
+      </div>
+      <div class="card-footer" style="background:#fff8f8;">
+        <span>F4 BETAFPVF405 · BF 4.5.0 · 1104 7200KV · 107.7 g</span>
+        <span>pavo 1/5</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="background:#fff8f8;">
+        <span class="icon">📊</span>
+        <h1 style="color:#dc2626;">BF PID Reference · Pavo20</h1>
+        <span class="side-label">6B · PID</span>
+      </div>
+      <div class="card-body">
+        <table>
+          <thead><tr><th>Axis</th><th>P</th><th>I</th><th>D</th><th>F</th><th>D-Max</th></tr></thead>
+          <tbody>
+            <tr><td>Roll</td><td>45</td><td>85</td><td>35</td><td>120</td><td>55</td></tr>
+            <tr><td>Pitch</td><td>48</td><td>90</td><td>38</td><td>125</td><td>58</td></tr>
+            <tr><td>Yaw</td><td>40</td><td>90</td><td>0</td><td>100</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <div class="sec-label" style="color:#dc2626;">Rates (ACTUAL) · Roll/Pitch: RC 0.7 · Super 0.7 · Expo 0</div>
+        <div class="par-grid" style="margin-top:1mm;">
+          <div class="par-row"><span class="plabel">TPA rate</span><span class="pval">0.65</span></div>
+          <div class="par-row"><span class="plabel">TPA brkpt</span><span class="pval">1650 µs</span></div>
+          <div class="par-row"><span class="plabel">Anti-grav</span><span class="pval">HIGH · 3.5</span></div>
+          <div class="par-row"><span class="plabel">I-term relax</span><span class="pval">RP · GYRO</span></div>
+        </div>
+      </div>
+      <div class="card-footer" style="background:#fff8f8;">
+        <span>Stock BF 4.5.0 baseline · tune P±5 first · D last</span>
+        <span>pavo 2/5</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">── BF Filters · Failsafe ──</div>
+
+  <!-- ROW 6b: BF Filters + Failsafe -->
+  <div class="card-row">
+
+    <div class="card">
+      <div class="card-header" style="background:#fff8f8;">
+        <span class="icon">🔬</span>
+        <h1 style="color:#dc2626;">BF Filter Reference · Pavo20</h1>
+        <span class="side-label">6C · FILTERS</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="tcol-head" style="color:#dc2626;">Gyro Filters</div>
+            <div class="trow"><span class="tlabel">LPF1 static</span><span class="tval">OFF (0 Hz)</span></div>
+            <div class="trow"><span class="tlabel">LPF1 dyn min</span><span class="tval">OFF (0 Hz)</span></div>
+            <div class="trow"><span class="tlabel">LPF2 static</span><span class="tval">550 Hz PT1</span></div>
+            <div class="trow"><span class="tlabel">Dyn notch #</span><span class="tval">1</span></div>
+            <div class="trow"><span class="tlabel">Notch Q</span><span class="tval">400</span></div>
+            <div class="trow"><span class="tlabel">Notch range</span><span class="tval">250–500 Hz</span></div>
+          </div>
+          <div>
+            <div class="tcol-head" style="color:#dc2626;">D-term Filters</div>
+            <div class="trow"><span class="tlabel">D LPF1</span><span class="tval">PT1 · 100 Hz</span></div>
+            <div class="trow"><span class="tlabel">D LPF2</span><span class="tval">PT1 · 200 Hz</span></div>
+            <div class="trow"><span class="tlabel">RPM filter</span><span class="tval">OFF (no BiDir)</span></div>
+            <div class="trow"><span class="tlabel">ESC protocol</span><span class="tval">DSHOT300</span></div>
+            <div class="trow"><span class="tlabel">Motor idle</span><span class="tval">5.0–5.5%</span></div>
+            <div class="trow"><span class="tlabel">Turtle mode</span><span class="tval">enable AUX</span></div>
+          </div>
+        </div>
+        <div class="sec-label" style="color:#dc2626;">⚠ BF 2025.12+ has boot issue on Pavo20 — stay on 4.5.0</div>
+      </div>
+      <div class="card-footer" style="background:#fff8f8;">
+        <span>CLI: diff all → save to file before any changes</span>
+        <span>pavo 3/5</span>
+      </div>
+    </div>
+
+  </div><!-- /row 6b -->
+
+  <div class="section-divider">── Failsafe · Post-flight · Emergency ──</div>
+
+  <!-- ROW 7: Failsafe + Post-flight -->
+  <div class="card-row">
+
+    <div class="card">
+      <div class="card-header" style="background:#fff8f8;">
+        <span class="icon">🚨</span>
+        <h1 style="color:#dc2626;">BF Failsafe Setup</h1>
+        <span class="side-label">7A · FAILSAFE</span>
+      </div>
+      <div class="card-body">
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">01</span><span class="rule-text"><strong style="color:#dc2626;">Stage 1</strong> — Configuration → Failsafe → Stage 1: channel fallback = <span class="hi">Hold</span>, guard time 0.3 s.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">02</span><span class="rule-text"><strong style="color:#dc2626;">Stage 2</strong> — Indoors whoop: <span class="hi">Drop</span> (instant cut). Outdoors: <span class="hi">Land</span> (slow descend on throttle 1100 µs).</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">03</span><span class="rule-text"><strong style="color:#dc2626;">ELRS side</strong> — ELRS Lua → set failsafe = <span class="hi">No Pulses</span> so BF sees signal loss and triggers Stage 1.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">04</span><span class="rule-text"><strong style="color:#dc2626;">Test</strong> — Arm low indoors, switch TX off → confirm drop/land within 0.5 s. Re-enable TX.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">05</span><span class="rule-text"><strong style="color:#dc2626;">Repeat</strong> — Test failsafe at every new flying location. Obstacles change required behaviour.</span></div>
+      </div>
+      <div class="card-footer" style="background:#fff8f8;">
+        <span>Drop = safest for indoor whoop · Land for open outdoor</span>
+        <span>pavo 4/5</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="background:#fff8f8;">
+        <span class="icon">🔁</span>
+        <h1 style="color:#dc2626;">Post-Flight Checklist</h1>
+        <span class="side-label">7B · POST-FLIGHT</span>
+      </div>
+      <div class="card-body">
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">01</span><span class="rule-text"><strong style="color:#dc2626;">Stop recording</strong> — Press Rec on goggles <span class="hi">before</span> unplugging battery to avoid file corruption.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">02</span><span class="rule-text"><strong style="color:#dc2626;">Cool down</strong> — Wait <span class="hi">10 min</span>. Touch motors: warm = ok, hot = ESC stress. Smell for burning.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">03</span><span class="rule-text"><strong style="color:#dc2626;">Storage charge</strong> — LiHV → <span class="hi">3.85 V/cell</span>, LiPo → <span class="hi">3.80 V/cell</span> if not flying again within 24 h.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">04</span><span class="rule-text"><strong style="color:#dc2626;">Props</strong> — Inspect all 4 for chips, cracks, bends. Replace damaged props before next flight.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#dc2626;">05</span><span class="rule-text"><strong style="color:#dc2626;">Footage</strong> — Copy VTX microSD to laptop. Verify files open before formatting card.</span></div>
+      </div>
+      <div class="card-footer" style="background:#fff8f8;">
+        <span>GF 2218 3-blade · replace props in matched pairs minimum</span>
+        <span>pavo 5/5</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">── Emergency · Quick Specs ──</div>
+
+  <!-- ROW 8: Emergency + Quick Specs -->
+  <div class="card-row">
+
+    <div class="card">
+      <div class="card-header" style="background:#fff7ed;">
+        <span class="icon">🔥</span>
+        <h1 style="color:#9a3412;">Emergency LiPo Handling</h1>
+        <span class="side-label">8A · EMERGENCY</span>
+      </div>
+      <div class="card-body">
+        <div class="rule"><span class="rule-num" style="color:#9a3412;">01</span><span class="rule-text"><strong style="color:#9a3412;">Smoking</strong> — Do not move for 30 s. Step back 5 m outdoors. Do not inhale fumes — toxic.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#9a3412;">02</span><span class="rule-text"><strong style="color:#9a3412;">Fire</strong> — Smother with <span class="hi">dry sand</span> or LiPo-safe bag. Water = worse. Let burn out safely.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#9a3412;">03</span><span class="rule-text"><strong style="color:#9a3412;">Swollen</strong> — Place in <span class="hi">LiPo bag</span>, move outdoors, monitor 1 h. Never charge again.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#9a3412;">04</span><span class="rule-text"><strong style="color:#9a3412;">Dispose</strong> — Discharge in salt water (1 tbsp / 1 L, 24 h), then battery recycling bin.</span></div>
+        <div class="rule"><span class="rule-num" style="color:#9a3412;">05</span><span class="rule-text"><strong style="color:#9a3412;">Post-crash</strong> — Check V, check for swelling, smell for electrolyte. Any suspect = retire pack.</span></div>
+      </div>
+      <div class="card-footer" style="background:#fff7ed;">
+        <span>Always carry a LiPo safe bag at the field</span>
+        <span>safety 1/1</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📋</span>
+        <h1>Pavo20 Pro II · Quick Specs</h1>
+        <span class="side-label">8B · SPECS</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="tcol-head" style="color:#0070f3;">Hardware</div>
+            <div class="trow"><span class="tlabel">FC</span><span class="tval">F4 BETAFPVF405</span></div>
+            <div class="trow"><span class="tlabel">ESC</span><span class="tval">20A (peak 25A)</span></div>
+            <div class="trow"><span class="tlabel">Motors</span><span class="tval">1104 / 7200KV</span></div>
+            <div class="trow"><span class="tlabel">Props</span><span class="tval">GF 2218 3-blade</span></div>
+            <div class="trow"><span class="tlabel">Wheelbase</span><span class="tval">93.7 mm</span></div>
+            <div class="trow"><span class="tlabel">Weight</span><span class="tval">107.7 g (O4 Pro)</span></div>
+          </div>
+          <div>
+            <div class="tcol-head" style="color:#0070f3;">Flight</div>
+            <div class="trow"><span class="tlabel">Battery</span><span class="tval">3S 550–680 mAh</span></div>
+            <div class="trow"><span class="tlabel">Connector</span><span class="tval">XT30</span></div>
+            <div class="trow"><span class="tlabel">Flight time</span><span class="tval">~6–7 min</span></div>
+            <div class="trow"><span class="tlabel">VTX BEC</span><span class="tval">9V 2A</span></div>
+            <div class="trow"><span class="tlabel">Firmware</span><span class="tval">BF 4.5.0</span></div>
+            <div class="trow"><span class="tlabel">Blackbox</span><span class="tval">16 MB onboard</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>XT30 battery · JST-4pin USB adapter required for BF</span>
+        <span>specs 1/1</span>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /page 2 -->
+</body>
+</html>
